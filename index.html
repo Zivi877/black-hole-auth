@@ -1,1 +1,121 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACK HOLE — Подтверждение</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #030407;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#777 1px, transparent 1px);
+      background-size: 85px 85px, 130px 130px;
+      background-position: 0 0, 40px 50px;
+      opacity: .35;
+    }
+
+    .panel {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 42px 28px;
+      text-align: center;
+      background: rgba(15, 17, 24, .92);
+      border: 1px solid #292d38;
+      border-radius: 20px;
+      box-shadow: 0 0 70px rgba(100, 110, 150, .08);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 7px;
+      margin-bottom: 32px;
+    }
+
+    .symbol {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 14px;
+    }
+
+    p {
+      color: #a7adbb;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .note {
+      margin-top: 25px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #20232d;
+      color: #c9ced9;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="panel">
+    <div class="logo">BLACK HOLE</div>
+    <div class="symbol">✦</div>
+
+    <h1 id="heading">Подтверждение почты</h1>
+
+    <p id="message">
+      Если вы перешли сюда из письма BLACK HOLE,
+      вернитесь в приложение и попробуйте войти.
+    </p>
+
+    <div class="note">
+      Если подтверждение ещё не завершено,
+      проверьте сообщение в браузере и попробуйте
+      запросить новое письмо.
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(
+      window.location.hash.substring(1)
+    );
+
+    const error = params.get('error_description') ||
+                  params.get('error');
+
+    if (error) {
+      document.getElementById('heading').textContent =
+        'Не удалось подтвердить почту';
+
+      document.getElementById('message').textContent =
+        'Ссылка могла истечь или быть недействительной. ' +
+        'Вернитесь в BLACK HOLE и запросите новое письмо.';
+    }
+  </script>
+</body>
+</html>
+
